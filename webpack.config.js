@@ -14,6 +14,8 @@ module.exports = {
     static: "./dist",
     open: true,
     hot: true,
+    host: "0.0.0.0",
+    allowedHosts: "all",
   },
   module: {
     rules: [
