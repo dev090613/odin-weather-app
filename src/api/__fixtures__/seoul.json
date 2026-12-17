@@ -1,0 +1,44 @@
+{
+  "queryCost": 1,
+  "latitude": 37.5667,
+  "longitude": 126.9833,
+  "resolvedAddress": "Seoul",
+  "address": "Seoul",
+  "timezone": "Asia/Seoul",
+  "tzoffset": 9.0,
+  "days": [
+    {
+      "datetime": "2026-12-17",
+      "tempmax": 5.9,
+      "tempmin": 3.7,
+      "temp": 4.7,
+      "feelslike": 1.5,
+      "humidity": 77.5,
+      "precip": 9.2,
+      "precipprob": 100.0,
+      "windgust": 49.4,
+      "windspeed": 26.0,
+      "winddir": 286.7,
+      "sunrise": "07:40:47",
+      "sunset": "17:15:19",
+      "conditions": "비, 흐린",
+      "icon": "rain"
+    }
+  ],
+  "currentConditions": {
+    "datetime": "10:00:00",
+    "temp": 4.3,
+    "feelslike": 1.8,
+    "humidity": 76.9,
+    "precip": null,
+    "precipprob": 0.0,
+    "windgust": null,
+    "windspeed": 10.2,
+    "winddir": 308.0,
+    "conditions": "부분적으로 흐린",
+    "icon": "partly-cloudy-day",
+    "sunrise": "07:40:47",
+    "sunset": "17:15:19"
+  }
+}
+
