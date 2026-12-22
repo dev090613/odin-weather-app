@@ -6,6 +6,18 @@
     <title>Weather App</title>
   </head>
   <body>
+    <header class="app-header">
+      <form class="search-form">
+        <input
+          class="search-input"
+          type="search"
+          placeholder="Search city"
+          aria-label="도시 검색"
+        />
+        <button class="search-btn" type="submit">검색</button>
+      </form>
+      <p class="error-msg" role="alert"></p>
+    </header>
     <div id="app"></div>
     <template id="weather-card">
       <section class="weather-card">
