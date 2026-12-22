@@ -53,3 +53,32 @@ describe("", () => {
     expect(document.querySelector("#app .degrees").textContent).toBe("4.3°C");
   });
 });
+
+describe("에러 UI 연결", () => {
+  it("요청이 실패하면 에러 메시지를 표시한다", async () => {
+    const fetchWeather = jest
+      .fn()
+      .mockRejectedValue(new Error("Bad API Request"));
+    initApp({ fetchWeather });
+    document.querySelector(".search-input").value = "Seoul";
+    document
+      .querySelector(".search-form")
+      .dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(document.querySelector(".error-msg").textContent).not.toBe("");
+  });
+
+  it("성공하면 이전 에러 메시지를 지운다", async () => {
+    const fetchWeather = jest
+      .fn()
+      .mockResolvedValue(parseWeather(seoulFixture));
+    initApp({ fetchWeather });
+    document.querySelector(".error-msg").textContent = "이전 오류";
+    document.querySelector(".search-input").value = "Seoul";
+    document
+      .querySelector(".search-form")
+      .dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(document.querySelector(".error-msg").textContent).toBe("");
+  });
+});
