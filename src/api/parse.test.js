@@ -57,4 +57,10 @@ describe("null 보존, 엣지케이스", () => {
   it("precipprob", () => {
     expect(weather.current.precipprob).toBe(0);
   });
+  it("humidity", () => {
+    expect(weather.current.humidity).toBe(76.9);
+  });
+  it("windspeed", () => {
+    expect(weather.current.windspeed).toBe(10.2);
+  });
 });
