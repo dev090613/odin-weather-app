@@ -31,6 +31,27 @@ body.is-night .unit-toggle {
   position: relative;
 }
 
+.search-form {
+  position: relative;
+}
+
+.loading {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  white-space: nowrap;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+body.is-night .loading {
+  background: rgba(0, 0, 0, 0.45);
+  color: #f3f3f3;
+}
+
 .search-input {
   width: 15rem;
   padding: 0.7rem 1rem;
@@ -90,6 +111,22 @@ body.is-night .unit-toggle {
   padding-left: 3.5rem;
   font-size: 1.15rem;
   font-weight: 700;
+}
+
+.attribution {
+  position: fixed;
+  right: 1rem;
+  bottom: 0.75rem;
+  font-size: 1rem;
+}
+
+.attribution a {
+  color: inherit;
+}
+
+.search-input::placeholder {
+  color: inherit;
+  opacity: 0.6;
 }
 
 @media (min-width: 641px) {

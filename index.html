@@ -14,11 +14,13 @@
           placeholder="Search city"
           aria-label="도시 검색"
         />
+        <p class="loading" role="status" aria-live="polite" hidden>
+          불러오는 중…
+        </p>
       </form>
       <button class="unit-toggle" type="button">°F</button>
       <p class="error-msg" role="alert"></p>
     </header>
-    <p class="loading" role="status" aria-live="polite" hidden>불러오는 중…</p>
     <div id="app"></div>
     <template id="weather-card">
       <section class="weather-card">
@@ -34,5 +36,10 @@
         </div>
       </section>
     </template>
+    <footer class="attribution">
+      <a href="https://www.openstreetmap.org/copyright"
+        >© OpenStreetMap contributors</a
+      >
+    </footer>
   </body>
 </html>

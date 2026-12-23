@@ -25,7 +25,9 @@ export function initApp({ fetchWeather = getWeather } = {}) {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    search(input.value.trim());
+    const location = input.value.trim();
+    input.value = "";
+    search(location);
   });
 
   async function search(location) {
@@ -33,6 +35,7 @@ export function initApp({ fetchWeather = getWeather } = {}) {
     if (!location) return;
 
     loading.hidden = false;
+    errorMsg.textContent = "";
     try {
       const weather = await fetchWeather(location);
       const period = getDayNight(
@@ -41,7 +44,6 @@ export function initApp({ fetchWeather = getWeather } = {}) {
         weather.today.sunset,
       );
       document.body.classList.toggle("is-night", period === "night");
-      errorMsg.textContent = "";
       currentWeather = weather;
       render();
     } catch (err) {

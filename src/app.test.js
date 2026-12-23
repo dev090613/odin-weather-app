@@ -25,6 +25,20 @@ describe("폼 기능 테스트", () => {
     expect(fetchWeather).toHaveBeenCalledWith("Seoul");
   });
 
+  it("검색을 제출하면 입력창을 비운다", async () => {
+    const fetchWeather = jest
+      .fn()
+      .mockResolvedValue(parseWeather(seoulFixture));
+    initApp({ fetchWeather });
+    const input = document.querySelector(".search-input");
+    input.value = "Seoul";
+    document
+      .querySelector(".search-form")
+      .dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    expect(input.value).toBe("");
+    await new Promise((r) => setTimeout(r, 0));
+  });
+
   it("빈 입력이면 요청하지 않는다", async () => {
     const fetchWeather = jest.fn();
     initApp({ fetchWeather });

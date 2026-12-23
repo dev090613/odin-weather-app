@@ -48,4 +48,28 @@ describe("getWeather", () => {
     global.fetch = jest.fn().mockRejectedValue(new Error("Failed to fetch"));
     await expect(getWeather("Seoul")).rejects.toThrow();
   });
+
+  it("한글 입력이면 지오코딩으로 좌표를 찾아 조회한다", async () => {
+    const geocodeFn = jest.fn().mockResolvedValue({
+      name: "서울특별시",
+      lat: 37.5666791,
+      lon: 126.9782914,
+    });
+    const fetchMock = jest.fn().mockResolvedValue(fakeResponse);
+    global.fetch = fetchMock;
+
+    const weather = await getWeather("서울", { geocodeFn });
+
+    expect(geocodeFn).toHaveBeenCalledWith("서울");
+    expect(fetchMock).toHaveBeenCalledWith(buildUrl("37.5666791,126.9782914"));
+    expect(weather.location.name).toBe("서울특별시");
+  });
+  it("한글이 없으면 기존처럼 직접 조회한다", async () => {
+    const geocodeFn = jest.fn();
+    global.fetch = jest.fn().mockResolvedValue(fakeResponse);
+
+    await getWeather("Seoul", { geocodeFn });
+
+    expect(geocodeFn).not.toHaveBeenCalled();
+  });
 });
