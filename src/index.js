@@ -1,4 +1,5 @@
 import "./styles/main.css";
 import { initApp } from "./app.js";
 
-initApp();
+const app = initApp();
+app.search("Seoul");

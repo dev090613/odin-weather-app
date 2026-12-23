@@ -25,7 +25,11 @@ export function initApp({ fetchWeather = getWeather } = {}) {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const location = input.value.trim();
+    search(input.value.trim());
+  });
+
+  async function search(location) {
+    location = location.trim();
     if (!location) return;
 
     loading.hidden = false;
@@ -46,5 +50,7 @@ export function initApp({ fetchWeather = getWeather } = {}) {
     } finally {
       loading.hidden = true;
     }
-  });
+  }
+
+  return { search };
 }

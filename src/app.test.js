@@ -115,3 +115,11 @@ it("단위 토글은 API 재호출 없이 다시 그린다", async () => {
   expect(document.querySelector("#app .degrees").textContent).toBe("39.74°F");
   expect(fetchWeather).toHaveBeenCalledTimes(1);
 });
+
+it("search()를 호출하면 해당 도시를 검색하고 렌더한다", async () => {
+  const fetchWeather = jest.fn().mockResolvedValue(parseWeather(seoulFixture));
+  const app = initApp({ fetchWeather });
+  await app.search("Seoul");
+  expect(fetchWeather).toHaveBeenCalledWith("Seoul");
+  expect(document.querySelector("#app .location").textContent).toBe("Seoul");
+});
