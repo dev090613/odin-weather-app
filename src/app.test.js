@@ -5,15 +5,12 @@ import { parseWeather } from "./api/parse.js";
 import seoulFixture from "./api/__fixtures__/seoul.json";
 import { initApp } from "./app.js";
 
-describe("", () => {
-  const html = fs.readFileSync(
-    path.resolve(__dirname, "../index.html"),
-    "utf8",
-  );
-  beforeEach(() => {
-    document.body.innerHTML = html;
-  });
+const html = fs.readFileSync(path.resolve(__dirname, "../index.html"), "utf8");
+beforeEach(() => {
+  document.body.innerHTML = html;
+});
 
+describe("폼 기능 테스트", () => {
   it("검색 폼 제출 시 입력한 도시로 요청한다", async () => {
     const fetchWeather = jest
       .fn()
@@ -81,4 +78,40 @@ describe("에러 UI 연결", () => {
     await new Promise((r) => setTimeout(r, 0));
     expect(document.querySelector(".error-msg").textContent).toBe("");
   });
+});
+
+describe("로딩 표시", () => {
+  it("요청 중에는 로딩을 표시하고 완료되면 숨긴다", async () => {
+    let finish;
+    const fetchWeather = jest.fn(
+      () =>
+        new Promise((resolve) => {
+          finish = resolve;
+        }),
+    );
+    initApp({ fetchWeather });
+    document.querySelector(".search-input").value = "Seoul";
+    document
+      .querySelector(".search-form")
+      .dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    expect(document.querySelector(".loading").hidden).toBe(false);
+    finish(parseWeather(seoulFixture));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(document.querySelector(".loading").hidden).toBe(true);
+  });
+});
+
+it("단위 토글은 API 재호출 없이 다시 그린다", async () => {
+  const fetchWeather = jest.fn().mockResolvedValue(parseWeather(seoulFixture));
+  initApp({ fetchWeather });
+  document.querySelector(".search-input").value = "Seoul";
+  document
+    .querySelector(".search-form")
+    .dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+  await new Promise((r) => setTimeout(r, 0));
+  expect(document.querySelector("#app .degrees").textContent).toBe("4.3°C");
+
+  document.querySelector(".unit-toggle").click();
+  expect(document.querySelector("#app .degrees").textContent).toBe("39.74°F");
+  expect(fetchWeather).toHaveBeenCalledTimes(1);
 });
