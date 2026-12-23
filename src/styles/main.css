@@ -4,7 +4,13 @@
 
 body {
   margin: 0;
-  background-color: #f3f3f3;
+  min-height: 100vh;
+  background: url("../assets/day.jpg") center / cover no-repeat fixed;
+  color: #f3f3f3;
+}
+
+body.is-night {
+  background-image: url("../assets/night.jpg");
 }
 
 .weather-card {

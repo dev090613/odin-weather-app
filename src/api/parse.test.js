@@ -19,6 +19,9 @@ describe("현재 기상 정보", () => {
   it("icon", () => {
     expect(weather.current.curIcon).toBe("partly-cloudy-day");
   });
+  it("time", () => {
+    expect(weather.current.time).toBe("10:00:00");
+  });
 });
 
 describe("오늘 기상 정보", () => {

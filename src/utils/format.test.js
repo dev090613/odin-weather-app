@@ -1,4 +1,4 @@
-import { celsiusToFahrenheit, formatTemp } from "./format.js";
+import { celsiusToFahrenheit, formatTemp, getDayNight } from "./format.js";
 
 describe("celsiusToFahrenheit", () => {
   it("0도 -> 32화씨", () => {
@@ -23,5 +23,27 @@ describe("formatTemp", () => {
 
   it("null이면 '-'을 반환", () => {
     expect(formatTemp(null, "C")).toBe("-");
+  });
+});
+
+describe("getDayNight", () => {
+  it("일출 전이면 밤", () => {
+    expect(getDayNight("06:00:00", "07:40:47", "17:15:19")).toBe("night");
+  });
+
+  it("일출 시각과 같으면 낮", () => {
+    expect(getDayNight("07:40:47", "07:40:47", "17:15:19")).toBe("day");
+  });
+
+  it("일출과 일몰 사이면 낮", () => {
+    expect(getDayNight("10:00:00", "07:40:47", "17:15:19")).toBe("day");
+  });
+
+  it("일몰 시각과 같으면 밤", () => {
+    expect(getDayNight("17:15:19", "07:40:47", "17:15:19")).toBe("night");
+  });
+
+  it("일몰 후면 밤", () => {
+    expect(getDayNight("19:00:00", "07:40:47", "17:15:19")).toBe("night");
   });
 });

@@ -8,3 +8,8 @@ export function formatTemp(celsius, unit) {
 
   return `${value}°${unit}`;
 }
+
+export function getDayNight(currentTime, sunrise, sunset) {
+  if (currentTime < sunrise || currentTime >= sunset) return "night";
+  return "day";
+}

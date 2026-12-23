@@ -1,5 +1,6 @@
 import { getWeather } from "./api/weather.js";
 import { renderWeather } from "./ui/render.js";
+import { getDayNight } from "./utils/format.js";
 
 export function initApp({ fetchWeather = getWeather } = {}) {
   const form = document.querySelector(".search-form");
@@ -30,6 +31,12 @@ export function initApp({ fetchWeather = getWeather } = {}) {
     loading.hidden = false;
     try {
       const weather = await fetchWeather(location);
+      const period = getDayNight(
+        weather.current.time,
+        weather.today.sunrise,
+        weather.today.sunset,
+      );
+      document.body.classList.toggle("is-night", period === "night");
       errorMsg.textContent = "";
       currentWeather = weather;
       render();

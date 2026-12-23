@@ -10,6 +10,7 @@ export function parseWeather(apiResponse) {
     precipprob,
     humidity,
     windspeed,
+    datetime: time,
   } = apiResponse.currentConditions;
   const {
     datetime,
@@ -34,6 +35,7 @@ export function parseWeather(apiResponse) {
       precipprob,
       humidity,
       windspeed,
+      time,
     },
     today: {
       sunrise,
